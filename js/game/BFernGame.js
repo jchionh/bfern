@@ -21,6 +21,10 @@ rb.game.BFernGame = function(dpi) {
 
     // create our renderer
     this.renderer = new rb.render.Renderer2D(this.canvasElement, dpi);
+
+    // create our anim manager
+    this.animManager = new rb.anim.AnimManager();
+
     //this.maxIterations = 1000;
 };
 
@@ -95,6 +99,30 @@ while t < maximum iterations:
  * @param {number} dt
  */
 rb.game.BFernGame.prototype.update = function(dt) {
+
+    // do we need to spring the fern back?
+    if (!rb.doSpringBack)
+    {
+        // if we have animations, stop them
+        if (this.animManager.getNumAnims() > 0)
+        {
+            this.animManager.clear();
+        }
+    }
+    else
+    {
+        // if we don't have animations, add the animation
+        if (this.animManager.getNumAnims() === 0)
+        {
+            // now let's add the animation for the spring back
+            this.animManager.addAnim(new rb.anim.SwayAnim(
+                'sway',
+                -0.40,
+                0.40));
+        }
+    }
+
+    this.animManager.update(dt);
 };
 
 /**
@@ -114,6 +142,7 @@ rb.game.BFernGame.prototype.render = function() {
  * @returns {boolean}
  */
 rb.game.BFernGame.prototype.needsNextFrame = function() {
+    //return this.animManager.getNumAnims() > 0;
     return true;
 };
 

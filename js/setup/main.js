@@ -82,5 +82,14 @@ function accOnOff() {
 function sliderChangedGlobal(name) {
     var value = document.getElementById(name).value;
     document.getElementById(name + "Text").innerText = "" + value;
-    rb.gFernGlobals[name] = value;
+    rb.gFernGlobals[name] = Number(value);
+}
+
+/**
+ * spring the fern back? on or off
+ */
+function springBackOnOff() {
+    var doSpringBack = document.getElementById("doSpringBack").checked;
+    document.getElementById("doSpringBackText").innerText = doSpringBack ? "On" : "Off";
+    rb.doSpringBack = doSpringBack;
 }

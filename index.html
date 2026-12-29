@@ -3,8 +3,8 @@
     <head>
         <meta http-equiv="content-type" content="text/html; charset=utf-8" />
         <meta name="viewport" content="user-scalable=no, width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <meta name="mobile-web-app-status-bar-style" content="black" />
         
         <title>B Fern</title>
         <link type="text/css" rel="stylesheet" href="css/normalize.css" />
@@ -58,15 +58,27 @@
                     <td>&nbsp;</td>
                     <td><div id="swayText">0.04</div></td>
                 </tr>
+                <tr>
+                    <td>&nbsp;</td>
+                    <td>Spring Back</td>
+                    <td>&nbsp;</td>
+                    <td><input id="doSpringBack" type="checkbox" onchange="springBackOnOff();" checked/></td>
+                    <td>&nbsp;</td>
+                    <td><div id="doSpringBackText">On</div></td>
+                </tr>
     </table>
         </div>
         
-        
-
-        <script type="text/javascript" src="js/utils/utils.js"></script>
-
         <!-- game -->
         <script src="js/setup/bfern.js"></script>
+        <script type="text/javascript" src="js/utils/utils.js"></script>
+        <script src="js/utils/extend.js"></script>
+
+        <!-- animations -->
+        <script src="js/anim/Tween.js"></script>
+        <script src="js/anim/Anim.js"></script>
+        <script src="js/anim/AnimManager.js"></script>
+        <script src="js/anim/SwayAnim.js"></script>
 
         <!-- renderer -->
         <script src="js/render/Renderer2D.js"></script>

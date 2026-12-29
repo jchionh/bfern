@@ -19,6 +19,7 @@ rb.gDevicePixelRatio = 1;
 rb.gRenderer2D = null;
 rb.gBFernGame = null;
 rb.doAccumulate = false;
+rb.doSpringBack = true;
 rb.gFernGlobals = {};
 rb.gFernGlobals["density"] = 8000;
 rb.gFernGlobals["sway"] = 0.04;
