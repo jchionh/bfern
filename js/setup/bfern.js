@@ -21,4 +21,5 @@ rb.gBFernGame = null;
 rb.doAccumulate = false;
 rb.gFernGlobals = {};
 rb.gFernGlobals["density"] = 8000;
+rb.gFernGlobals["sway"] = 0.04;
 rb.gFrameTimeSlidingWindow = null;

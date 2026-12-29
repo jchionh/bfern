@@ -42,8 +42,9 @@ rb.game.BFernGame.prototype.generatePoints = function() {
         }
         else if (r < 0.86)
         {
-            xn = (0.85 * x) + (0.04 * y);
-            yn = (-0.04 * x) + (0.85 * y) + 1.6;
+            const k = rb.gFernGlobals['sway'];
+            xn = (0.85 * x) + (k * y);
+            yn = (-k * x) + (0.85 * y) + 1.6;
         }
         else if (r < 0.93)
         {
